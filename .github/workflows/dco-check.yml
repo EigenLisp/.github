@@ -2,6 +2,10 @@
 # every commit that a pull request or a push adds. Called by the workflow
 # dco.yml of each repository of the EigenLisp organization.
 #
+# The repositories are cloned with git directly: they use SHA-256 object
+# names, and actions/checkout could not fetch the merge ref of a pull request
+# in such a repository (observed 2026-12-22).
+#
 # Copyright (c) 2026 The EigenLisp Contributors. MIT License.
 
 name: DCO check
@@ -22,17 +26,19 @@ jobs:
     name: Sign-off
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          path: repository
-      - name: Check out the checker
-        uses: actions/checkout@v4
-        with:
-          repository: EigenLisp/.github
-          ref: ${{ inputs.tools-ref }}
-          path: tools
+      - name: Clone the repository and the checker
+        env:
+          SERVER: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.event.after || github.sha }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          TOOLS_REF: ${{ inputs.tools-ref }}
+        run: |
+          git clone -q "$SERVER/$REPOSITORY.git" repository
+          git -C repository fetch -q "$SERVER/$HEAD_REPOSITORY.git" "$HEAD"
+          git clone -q "$SERVER/EigenLisp/.github.git" tools
+          git -C tools fetch -q origin "$TOOLS_REF" || true
+          git -C tools checkout -q "$TOOLS_REF" || git -C tools checkout -q FETCH_HEAD
       - name: Install SBCL
         run: sudo apt-get update -q && sudo apt-get install -y -q sbcl
       - name: Check the sign-offs
