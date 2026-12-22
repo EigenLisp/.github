@@ -1,0 +1,29 @@
+# Verifies the sign-offs of this repository, with the checker of this revision,
+# and runs the tests of the checker.
+#
+# Copyright (c) 2026 The EigenLisp Contributors. MIT License.
+
+name: DCO
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  dco:
+    uses: ./.github/workflows/dco-check.yml
+    with:
+      tools-ref: ${{ github.event.pull_request.head.sha || github.sha }}
+  test:
+    name: Checker tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SBCL
+        run: sudo apt-get update -q && sudo apt-get install -y -q sbcl
+      - name: Run the tests
+        run: sbcl --script dco/test.lisp
