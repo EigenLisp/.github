@@ -1,0 +1,42 @@
+# Reusable workflow: verifies the Developer Certificate of Origin sign-off of
+# every commit that a pull request or a push adds. Called by the workflow
+# dco.yml of each repository of the EigenLisp organization.
+#
+# Copyright (c) 2026 The EigenLisp Contributors. MIT License.
+
+name: DCO check
+
+on:
+  workflow_call:
+    inputs:
+      tools-ref:
+        description: The revision of EigenLisp/.github whose checker is used.
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  dco:
+    name: Sign-off
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: repository
+      - name: Check out the checker
+        uses: actions/checkout@v4
+        with:
+          repository: EigenLisp/.github
+          ref: ${{ inputs.tools-ref }}
+          path: tools
+      - name: Install SBCL
+        run: sudo apt-get update -q && sudo apt-get install -y -q sbcl
+      - name: Check the sign-offs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.event.after || github.sha }}
+        run: sbcl --script tools/dco/check.lisp repository "$HEAD" "$BASE"
