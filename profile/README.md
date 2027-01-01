@@ -7,9 +7,9 @@ EigenLisp is an implementation of Common Lisp, with standard libraries, for scie
 | Component | Repository | Version |
 |---|---|---|
 | Design, specification and plan | [design-specification](https://github.com/EigenLisp/design-specification) | |
-| EigenLisp Metamachine, which generates the VLM for a target from descriptions | [metamachine](https://github.com/EigenLisp/metamachine) | 0.10.0 |
-| EigenLisp VLM (Virtual Lisp Machine), the kernel | [virtual-lisp-machine](https://github.com/EigenLisp/virtual-lisp-machine) | 0.13.0 |
-| EigenLisp Core, the implementation of ANSI Common Lisp | [common-lisp-core](https://github.com/EigenLisp/common-lisp-core) | 0.21.2 |
+| EigenLisp Metamachine, which generates the VLM for a target from descriptions | [metamachine](https://github.com/EigenLisp/metamachine) | 0.13.0 |
+| EigenLisp VLM (Virtual Lisp Machine), the kernel | [virtual-lisp-machine](https://github.com/EigenLisp/virtual-lisp-machine) | 0.15.0 |
+| EigenLisp Core, the implementation of ANSI Common Lisp | [common-lisp-core](https://github.com/EigenLisp/common-lisp-core) | 0.22.1 |
 
 ## Status
 
