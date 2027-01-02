@@ -34,7 +34,7 @@ by NEWLINE."
       (write-string line stream)
       (write-string newline stream))))
 
-(defparameter *quoted* "\"the Phoeron\" Colin J.E. Lupton <thephoeron@protonmail.com>"
+(defparameter *quoted* "\"the Phoeron\" Colin J.E. Lupton <thephoeron@me.com>"
   "An identity whose name begins with a quotation mark.")
 
 (%check "a matching sign-off passes"
@@ -56,9 +56,9 @@ by NEWLINE."
 (%check "a sign-off without the leading quotation mark fails"
         (check-commit (%commit *quoted*
                                (list "Subject" ""
-                                     "Signed-off-by: the Phoeron\" Colin J.E. Lupton <thephoeron@protonmail.com>"))))
+                                     "Signed-off-by: the Phoeron\" Colin J.E. Lupton <thephoeron@me.com>"))))
 (%check "an author without the leading quotation mark fails"
-        (check-commit (%commit "the Phoeron\" Colin J.E. Lupton <thephoeron@protonmail.com>"
+        (check-commit (%commit "the Phoeron\" Colin J.E. Lupton <thephoeron@me.com>"
                                (list "Subject" ""
                                      (format nil "Signed-off-by: ~A" *quoted*)))))
 (%check "a malformed sign-off fails"
